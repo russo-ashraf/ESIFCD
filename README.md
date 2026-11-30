@@ -12,7 +12,9 @@ ESIFCD achieves state-of-the-art F1 scores across six benchmark datasets while m
 
 ## Architecture
 
-![Overall ESIFCD architecture from Figure 4 of the paper](docs/figures/esifcd_architecture.png)
+[Open the full-size architecture figure (PDF)](docs/figures/esifcd_architecture.pdf)
+
+[![Overall ESIFCD architecture from Figure 4 of the paper](docs/figures/esifcd_architecture.png)](docs/figures/esifcd_architecture.pdf)
 
 ## Results
 
