@@ -28,7 +28,7 @@ Table 9 uses half of the standard training epochs for the five base ablations. T
 | Var5 | Yes | Yes | Yes | Yes | 17.67 | 12.66 | 83.14 | 92.42 | 92.32 | 92.37 |
 | Meta | Yes | Yes | Yes | Yes | 17.68 | 12.30 | 82.07 | 93.69 | 92.70 | 93.19 |
 
-The repository's decoder revision names (`esifcd3`, `esifcd4`, `esifcd5`) identify checkpoint layouts. Table 9's variant numbers denote component ablations.
+The repository's decoder revision names (`esifcd_v3`, `esifcd_v4`, `esifcd_v5`) identify checkpoint layouts. Table 9's variant numbers denote component ablations.
 
 ## MetaCNNGate across datasets
 

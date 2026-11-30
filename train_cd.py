@@ -776,7 +776,7 @@ def parse_args():
         default=1,
         help="gradient accumulation intervals (default: 1)",
     )
-    parser.add_argument("--architecture", choices=ARCHITECTURES, default="esifcd5")
+    parser.add_argument("--architecture", choices=ARCHITECTURES, default="esifcd_v5")
     return parser.parse_args()
 
 

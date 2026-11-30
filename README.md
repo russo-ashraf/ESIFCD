@@ -91,7 +91,7 @@ Train the base detector on one CUDA GPU. This example uses the GLCM initializer 
 
 ```bash
 torchrun --standalone --nproc-per-node=1 train_cd.py \
-  --dataset WHUCD --data_dir data/WHU-CD256 --architecture esifcd4 \
+  --dataset WHUCD --data_dir data/WHU-CD256 --architecture esifcd_v4 \
   --epochs 1000 --warmup_epochs 20 --val_epoch 0 --batch_size 8 \
   --amp --save_dir runs/whu_base
 ```
@@ -100,7 +100,7 @@ Then train the Meta head. Replace `/path/to/model_best.pth.tar` with the validat
 
 ```bash
 python trainhead_esifcd.py \
-  --dataset WHUCD --data_dir data/WHU-CD256 --architecture esifcd4 \
+  --dataset WHUCD --data_dir data/WHU-CD256 --architecture esifcd_v4 \
   --test_split val --model_path /path/to/model_best.pth.tar \
   --epochs 400 --batch_size 8 --amp --folder runs/whu_meta
 ```

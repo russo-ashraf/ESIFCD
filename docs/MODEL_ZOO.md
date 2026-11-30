@@ -6,9 +6,9 @@ Download `ESIFCD_evaluation_assets.tar.gz` from the [GitHub Releases page](https
 
 | Dataset argument | Decoder | Test split | Checkpoint under `models/weights/esifcd_meta/` |
 | --- | --- | --- | --- |
-| `CDD` | [esifcd5](../models/esifcd5.py) with [CDD PACE](../utils/buildingblocks_cdd.py) | `test` | `esifcd_meta_cdd_96.7.pth.tar` |
-| `SYSUCD` | [esifcd4](../models/esifcd4.py) | `test` | `esifcd_meta_sysucd_83.48.pth.tar` |
-| `WHUCD` | [esifcd4](../models/esifcd4.py) | `test` | `esifcd_meta_whucd_95.3.pth.tar` |
+| `CDD` | [esifcd_v5](../models/esifcd_v5.py) with [CDD PACE](../utils/buildingblocks_cdd.py) | `test` | `esifcd_meta_cdd_96.7.pth.tar` |
+| `SYSUCD` | [esifcd_v4](../models/esifcd_v4.py) | `test` | `esifcd_meta_sysucd_83.48.pth.tar` |
+| `WHUCD` | [esifcd_v4](../models/esifcd_v4.py) | `test` | `esifcd_meta_whucd_95.3.pth.tar` |
 
 Use `--meta --fusion attn --amp --threshold 0.50` for these checkpoints. The default `--architecture auto` selects the decoder using `--dataset`. See the [README](../README.md#evaluate-a-checkpoint) for a complete evaluation command.
 

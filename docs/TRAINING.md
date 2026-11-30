@@ -8,7 +8,7 @@ Example for WHU-CD with a single GPU:
 
 ```bash
 torchrun --standalone --nproc-per-node=1 train_cd.py \
-  --dataset WHUCD --data_dir /path/to/WHU-CD256 --architecture esifcd4 \
+  --dataset WHUCD --data_dir /path/to/WHU-CD256 --architecture esifcd_v4 \
   --epochs 1000 --warmup_epochs 20 --val_epoch 0 \
   --amp --save_dir runs/whu_base
 ```
@@ -19,7 +19,7 @@ Use the same decoder when training the Meta head. Training from an IAILD checkpo
 
 ```bash
 python trainhead_esifcd.py \
-  --dataset WHUCD --data_dir /path/to/WHU-CD256 --architecture esifcd4 \
+  --dataset WHUCD --data_dir /path/to/WHU-CD256 --architecture esifcd_v4 \
   --test_split val \
   --model_path /path/to/model_best.pth.tar \
   --epochs 400 --batch_size 8 --amp --folder runs/whu_meta

@@ -15,14 +15,14 @@ DATASETS = {
     "SYSUCD": ("SYSU-CD", "test"),
 }
 META_REVISION = {
-    "LEVIRCD": "esifcd3",
-    "LEVIRCD+": "esifcd3",
-    "S2Looking": "esifcd3",
-    "WHUCD": "esifcd4",
-    "SYSUCD": "esifcd4",
-    "CDD": "esifcd5_cdd",
+    "LEVIRCD": "esifcd_v3",
+    "LEVIRCD+": "esifcd_v3",
+    "S2Looking": "esifcd_v3",
+    "WHUCD": "esifcd_v4",
+    "SYSUCD": "esifcd_v4",
+    "CDD": "esifcd_v5_cdd",
 }
-ARCHITECTURES = ("esifcd3", "esifcd4", "esifcd5", "esifcd5_cdd")
+ARCHITECTURES = ("esifcd_v3", "esifcd_v4", "esifcd_v5", "esifcd_v5_cdd")
 
 
 def dataset_root(name, override=None):
@@ -31,17 +31,17 @@ def dataset_root(name, override=None):
 
 def architecture(name, dataset, historical_meta=False):
     if name == "auto":
-        name = META_REVISION[dataset] if historical_meta else "esifcd5"
-    if name == "esifcd5_cdd":
+        name = META_REVISION[dataset] if historical_meta else "esifcd_v5"
+    if name == "esifcd_v5_cdd":
         from utils.buildingblocks_cdd import PACE
 
-        model = import_module("models.esifcd5")
+        model = import_module("models.esifcd_v5")
         model.PACE = PACE
         return model
-    if name == "esifcd5":
-        from utils.buildingblocks2 import PACE
+    if name == "esifcd_v5":
+        from utils.buildingblocks_v2 import PACE
 
-        model = import_module("models.esifcd5")
+        model = import_module("models.esifcd_v5")
         model.PACE = PACE
         return model
     return import_module(f"models.{name}")

@@ -1,10 +1,10 @@
-"""Decoder with bounded logits used by the CDD Meta checkpoint."""
+"""Decoder with stage normalization used by WHU-CD and SYSU-CD."""
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 
-from utils.buildingblocks2 import ADFU, CRAM, PACE, LayerNorm2d
+from utils.buildingblocks_v1 import ADFU, CRAM, PACE, LayerNorm2d
 from utils.replk_largekernel import ReparamLargeKernelConv
 
 from .esifcd_common import SDH
@@ -262,12 +262,6 @@ class ESIFCD(nn.Module):
         )
         logits = torch.cat([half_up, qtr_up, eig_up, sxt_up], dim=1)
         logits = self.head(logits)
-
-        sxt_up = torch.clamp(sxt_up, -6, 6)
-        eig_up = torch.clamp(eig_up, -6, 6)
-        qtr_up = torch.clamp(qtr_up, -6, 6)
-        half_up = torch.clamp(half_up, -6, 6)
-        logits = torch.clamp(logits, -6, 6)
 
         if self.aux:
             return logits, (half_up, qtr_up, eig_up, sxt_up)
