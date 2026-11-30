@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use ESIFCD, please cite the associated article."
+title: "ESIFCD"
+type: software
+repository-code: "https://github.com/russo-ashraf/ESIFCD"
+authors:
+  - family-names: Ashraf
+    given-names: Russo
+  - family-names: Priadana
+    given-names: Adri
+  - family-names: Vo
+    given-names: Xuan-Thuy
+  - family-names: Cao
+    given-names: Ge
+  - family-names: Tran
+    given-names: Tien-Dat
+  - family-names: Jo
+    given-names: Kang-Hyun
+preferred-citation:
+  type: article
+  title: "ESIFCD: A Dual-Temporal Cross-Domain Fusion Network for Remote Sensing Change Detection"
+  authors:
+    - family-names: Ashraf
+      given-names: Russo
+    - family-names: Priadana
+      given-names: Adri
+    - family-names: Vo
+      given-names: Xuan-Thuy
+    - family-names: Cao
+      given-names: Ge
+    - family-names: Tran
+      given-names: Tien-Dat
+    - family-names: Jo
+      given-names: Kang-Hyun
+  journal: "IEEE Access"
+  volume: 13
+  year: 2025
+  start: 167227
+  end: 167249
+  doi: "10.1109/ACCESS.2025.3612956"
