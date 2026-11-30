@@ -1,26 +1,18 @@
 # ESIFCD
 
-**Efficient Spectral Inception Former Change Detector** predicts a binary change mask from two aligned optical images of the same scene.
+**ESIFCD (Efficient Spectral Inception Former Change Detector)** is an efficient dual-temporal cross-domain fusion network for remote sensing change detection. Built upon a weight-shared ESIF backbone, it integrates spatial, spectral, and texture features to identify changes across diverse scenes and object scales.
+
+The architecture incorporates an Adaptive Difference Fusion Unit (ADFU) for robust temporal feature differencing, a Cross-Resolution Aggregation Module (CRAM) for multi-scale feature exchange, and a Patch-Aware Context Encoder (PACE) for lightweight global context modeling. Additionally, a learned GLCM-Stats Encoder provides efficient texture representations, while MetaCNNGate adaptively combines five prediction heads through pixel-wise weighting.
+
+ESIFCD achieves state-of-the-art F1 scores across six benchmark datasets while maintaining a computational cost of **12.33 GFLOPs** and an inference throughput exceeding **165 images/s** with mixed precision at 256 × 256 input resolution.
 
 **Paper:** Russo Ashraf, Adri Priadana, Xuan-Thuy Vo, Ge Cao, Tien-Dat Tran, and Kang-Hyun Jo. [ESIFCD: A Dual-Temporal Cross-Domain Fusion Network for Remote Sensing Change Detection](https://doi.org/10.1109/ACCESS.2025.3612956). *IEEE Access*, 2025.
 
 [Installation](#installation) · [Datasets](docs/DATASETS.md) · [Checkpoints](docs/MODEL_ZOO.md) · [Training](docs/TRAINING.md) · [Paper tables](docs/PAPER_RESULTS.md)
 
-## Model
+## Architecture
 
-A shared ESIF encoder processes both dates using spatial, spectral, and texture features. The learned GLCM encoder supplies the texture maps. ADFU combines absolute and learned differences, and CRAM exchanges features across four resolutions. PACE adds patch context and the reparameterizable large-kernel blocks refine the change maps. ESIFCD-Meta uses a pixel-wise gate to combine the primary prediction with four auxiliary predictions.
-
-```mermaid
-flowchart LR
-    A["Time A RGB"] --> E["Shared ESIF encoder"]
-    B["Time B RGB"] --> E
-    E --> D["ADFU differences"]
-    D --> C["CRAM across four scales"]
-    C --> P["PACE and large-kernel refinement"]
-    P --> H["Primary and four auxiliary logits"]
-    H --> M["MetaCNNGate"]
-    M --> O["Binary change mask"]
-```
+![Overall ESIFCD architecture from Figure 4 of the paper](docs/figures/esifcd_architecture.png)
 
 ## Results
 
@@ -31,9 +23,11 @@ The table shows ESIFCD-Meta results. The CDD row uses the released checkpoint ev
 | LEVIR-CD | 93.69 | 92.70 | **93.19** | Coming soon |
 | LEVIR-CD+ | 88.08 | 87.73 | **87.89** | Coming soon |
 | S2Looking | 73.52 | 67.03 | **70.10** | Coming soon |
-| CDD | 96.82 | 96.58 | **96.69** | Included |
-| SYSU-CD | 85.91 | 81.18 | **83.48** | Included |
-| WHU-CD | 96.23 | 94.38 | **95.30** | Included |
+| CDD | 96.82 | 96.58 | **96.69** | [Download][evaluation-weights] |
+| SYSU-CD | 85.91 | 81.18 | **83.48** | [Download][evaluation-weights] |
+| WHU-CD | 96.23 | 94.38 | **95.30** | [Download][evaluation-weights] |
+
+[evaluation-weights]: https://github.com/russo-ashraf/ESIFCD/releases/latest/download/ESIFCD_evaluation_assets.tar.gz
 
 The paper reports **17.68M parameters**, **12.33 GFLOPs**, and **165.22 pairs/s** with AMP for ESIFCD-Meta in Table 8. Throughput refers to the paper's Tesla V100 setup with a `16 × 6 × 256 × 256` input batch. See the [paper tables](docs/PAPER_RESULTS.md) for model comparisons, ablations, and the timing context.
 
@@ -123,4 +117,6 @@ The Meta trainer selects checkpoints on `val` and saves the best one as `runs/wh
 }
 ```
 
-The source tree includes an [Apache 2.0 license](LICENSE). Follow the dataset providers' terms for imagery and labels.
+## License
+
+The ESIFCD source code is licensed under the Apache License 2.0. Third-party datasets, including imagery and ground-truth annotations, remain subject to their respective providers' licensing terms and usage restrictions.
